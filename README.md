@@ -34,3 +34,9 @@ The Expo web preview was exercised in Chromium at a 390 × 844 phone viewport. T
 [Home and search](evidence/a5/search.png) · [Product shelf](evidence/a5/products.png) · [Screenshots by milestone](evidence)
 
 Catalogue illustrations are by [OpenMoji](https://openmoji.org/), used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Images load from the pinned OpenMoji 17 release on jsDelivr. An unavailable image shows the first letter of the item name.
+
+## Database milestones
+
+| Tag | Change and verification |
+| --- | --- |
+| [assignment-6](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-6) | Created the local Supabase project. Each category can contain many products. The foreign key blocks orphan products and deletion of a referenced shelf. RLS is enabled on both tables. [Constraint test](evidence/a6/constraints.txt) · [Table definitions](evidence/a6/schema.png) · [Test output](evidence/a6/constraints.png). |

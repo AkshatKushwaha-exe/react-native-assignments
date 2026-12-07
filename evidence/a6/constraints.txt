@@ -1,0 +1,14 @@
+BEGIN
+NOTICE:  Generated category and product IDs: 1, 1
+NOTICE:  Negative price rejected
+NOTICE:  Orphan product rejected
+NOTICE:  Null quantity rejected
+NOTICE:  Referenced shelf protected
+DO
+ catalogue_table | rls_enabled
+-----------------+-------------
+ category        | t
+ products        | t
+(2 rows)
+
+ROLLBACK

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "campusstore-mobile",
+  "api": { "enabled": true, "port": 55471, "schemas": ["public"], "auto_expose_new_tables": false },
+  "db": { "port": 55472, "shadow_port": 55470, "major_version": 17, "seed": { "enabled": false } },
+  "studio": { "enabled": true, "port": 55473 },
+  "analytics": { "enabled": false }
+}
