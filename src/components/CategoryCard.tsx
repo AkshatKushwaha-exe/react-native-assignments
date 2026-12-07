@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Category } from '@/data/categories';
+import type { Category } from '@/types/category';
 import { ShelfImage } from './ShelfImage';
 import { color } from '@/theme';
 

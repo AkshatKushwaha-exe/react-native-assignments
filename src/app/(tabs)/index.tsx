@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CategoryCard } from '@/components/CategoryCard';
 import { useRouter } from 'expo-router';
-import { categories, type Category } from '@/data/categories';
+import type { Category } from '@/types/category';
+import { supabase, configMessage } from '../../../utils/supabase';
+import { ShelfMessage } from '@/components/ShelfMessage';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { color, gutters, serif } from '@/theme';
@@ -9,6 +11,28 @@ import { color, gutters, serif } from '@/theme';
 export default function HomeScreen() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    async function loadCategories() {
+      try {
+        if (!supabase) throw new Error(configMessage);
+        const { data, error } = await supabase.from('category').select('id,name,image').order('id');
+        if (error) throw new Error('Check your connection and the catalogue read permissions.');
+        if (active) setCategories(data.map(row => ({ ...row, id: String(row.id) })));
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : 'Please reopen the shop to try again.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadCategories();
+    return () => { active = false; };
+  }, []);
+
   function openCategory(category: Category) {
     router.push({ pathname: '/category/[id]', params: { id: category.id } });
   }
@@ -32,9 +56,12 @@ export default function HomeScreen() {
         {searchQuery.trim() !== '' && <Text style={s.preview}>Searching for: {searchQuery.trim()}</Text>}
         <Text accessibilityRole="header" style={s.heading}>Shop by Category</Text>
         <Text style={s.intro}>Browse the shelves at the North Quad store.</Text>
-        <View style={s.grid}>
+        {loading ? <ShelfMessage title="Loading shelves…" detail="Checking the campus catalogue." />
+          : error ? <ShelfMessage title="Couldn’t load the shelves" detail={error} />
+          : !categories.length ? <ShelfMessage title="No shelves yet" detail="The store has not listed any categories." />
+          : <View style={s.grid}>
           {categories.map(category => <CategoryCard key={category.id} category={category} onPress={openCategory} />)}
-        </View>
+        </View>}
       </ScrollView>
     </SafeAreaView>
   );

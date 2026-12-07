@@ -1,0 +1,2 @@
+Renamed a shelf in PostgreSQL and saw its new name after remounting Home.
+Controlled empty and denied category responses produced distinct Home states.

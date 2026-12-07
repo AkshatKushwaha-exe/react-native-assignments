@@ -1,7 +1,10 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useState } from 'react';
 import { categories } from '@/data/categories';
+import type { Category } from '@/types/category';
+import { supabase, configMessage } from '../../../utils/supabase';
 import { products, type Product } from '@/data/products';
 import { ProductCard } from '@/components/ProductCard';
 import { showNotice } from '@/components/notice';
@@ -10,12 +13,39 @@ import { color, gutters, serif } from '@/theme';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const category = categories.find(item => item.id === id);
-  const categoryProducts = products.filter(product => product.categoryId === id);
+  const [category, setCategory] = useState<Category | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    let active = true;
+    setCategory(null);
+    setError('');
+    setLoading(true);
+    async function loadShelf() {
+      try {
+        if (!/^\d+$/.test(id) || Number(id) > 2147483647) return;
+        if (!supabase) throw new Error(configMessage);
+        const {data, error} = await supabase.from('category').select('id,name,image').eq('id', id).maybeSingle();
+        if (error) throw new Error('Check your connection and the catalogue read permissions.');
+        if (active && data) setCategory({ ...data, id: String(data.id) });
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : 'Please reopen this shelf to try again.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadShelf();
+    return () => { active = false; };
+  }, [id]);
+  // This milestone still uses local products. Resolve the seed shelf by name, independent of its DB ID.
+  const localShelf = categories.find(item => item.name === category?.name);
+  const categoryProducts = products.filter(product => product.categoryId === localShelf?.id);
   function add(product: Product) { showNotice(product.name, 'Cart coming soon.'); }
   return <SafeAreaView edges={['left','right','bottom']} style={s.screen}>
     <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
-    {category ? <FlatList
+    {loading ? <View style={s.content}><ShelfMessage title="Loading shelf…" detail="Checking the catalogue." /></View>
+      : error ? <View style={s.content}><ShelfMessage title="Couldn’t load this shelf" detail={error} /></View>
+      : category ? <FlatList
       data={categoryProducts} numColumns={2} keyExtractor={item => item.id}
       style={s.list} contentContainerStyle={s.content} columnWrapperStyle={s.row}
       renderItem={({item}) => <ProductCard product={item} onAdd={add} />}

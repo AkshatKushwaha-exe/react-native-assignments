@@ -1,4 +1,4 @@
-export type Category = { id: string; name: string; image: string };
+import type { Category } from '@/types/category';
 
 export const categories: Category[] = [
   {
