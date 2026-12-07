@@ -1,0 +1,32 @@
+CampusStore · Postman collection run (Newman)
+Guest credentials omitted. Response previews include at most two rows.
+
+GET /rest/v1/category?select=id,name&order=name → 200
+6 rows · [{"id":8,"name":"Campus Pop-up"},{"id":7,"name":"Dorm Basics"}]
+PASS Successful read
+PASS Seeded shelves present
+
+GET /rest/v1/products?select=id,category_id,name,quantity,price&order=id → 200
+15 rows · [{"id":2,"category_id":2,"name":"Campus Clip Pack","quantity":"Box of 25","price":30},{"id":3,"category_id":2,"name":"Margin Markers","quantity":"Set of 4","price":85}]
+PASS Successful read
+PASS Seeded inventory present
+
+GET /rest/v1/products?select=id,category_id,name,price&category_id=eq.2&order=id → 200
+3 rows · [{"id":2,"category_id":2,"name":"Campus Clip Pack","price":30},{"id":3,"category_id":2,"name":"Margin Markers","price":85}]
+PASS Successful read
+PASS Every returned item belongs to Paper Goods
+
+GET /rest/v1/products?select=id,name,price&price=lt.100&order=price.asc → 200
+8 rows · [{"id":2,"name":"Campus Clip Pack","price":30},{"id":6,"name":"Cocoa Canteen Cookie","price":35}]
+PASS Successful read
+PASS Price ceiling and order
+
+PATCH /rest/v1/products?id=eq.2 → 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.products TO anon;","message":"permission denied for table products"}
+PASS Guest write is denied
+PASS PostgreSQL permission error
+
+GET /rest/v1/products?select=id,name,price&id=eq.2 → 200
+1 rows · [{"id":2,"name":"Campus Clip Pack","price":30}]
+PASS Successful read
+PASS Original price preserved

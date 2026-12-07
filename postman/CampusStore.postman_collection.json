@@ -1,0 +1,319 @@
+{
+  "info": {
+    "name": "CampusStore guest catalogue",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "projectUrl",
+      "value": ""
+    },
+    {
+      "key": "publishableKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List shelves",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/category?select=id,name&order=name",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "category"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "id,name"
+            },
+            {
+              "key": "order",
+              "value": "name"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful read', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "const shelf = rows.find(x => x.name === 'Paper Goods');",
+              "pm.test('Seeded shelves present', () => pm.expect(shelf).to.exist);",
+              "pm.collectionVariables.set('categoryId', shelf.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/products?select=id,category_id,name,quantity,price&order=id",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "id,category_id,name,quantity,price"
+            },
+            {
+              "key": "order",
+              "value": "id"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful read', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Seeded inventory present', () => pm.expect(rows.length).to.be.at.least(15));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filter by a real shelf ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/products?select=id,category_id,name,price&category_id=eq.{{categoryId}}&order=id",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "id,category_id,name,price"
+            },
+            {
+              "key": "category_id",
+              "value": "eq.{{categoryId}}"
+            },
+            {
+              "key": "order",
+              "value": "id"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful read', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "const shelfId = Number(pm.collectionVariables.get('categoryId'));",
+              "pm.test('Every returned item belongs to Paper Goods', () => {",
+              "  pm.expect(rows.length).to.be.at.least(2);",
+              "  pm.expect(rows.every(p => p.category_id === shelfId)).to.equal(true);",
+              "});",
+              "pm.collectionVariables.set('productId', rows[0].id);",
+              "pm.collectionVariables.set('originalPrice', rows[0].price);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Under 100 rupees, cheapest first",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/products?select=id,name,price&price=lt.100&order=price.asc",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "id,name,price"
+            },
+            {
+              "key": "price",
+              "value": "lt.100"
+            },
+            {
+              "key": "order",
+              "value": "price.asc"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful read', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Price ceiling and order', () => {",
+              "  pm.expect(rows).not.to.be.empty;",
+              "  pm.expect(rows.every((p,i) => p.price < 100 && (!i || rows[i-1].price <= p.price))).to.equal(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guest no-op price update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/products?id=eq.{{productId}}",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "eq.{{productId}}"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"price\": {{originalPrice}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Guest write is denied', () => pm.expect(pm.response.code).to.be.oneOf([401,403]));",
+              "pm.test('PostgreSQL permission error', () => pm.expect(pm.response.json().code).to.equal('42501'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read price after denied write",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{projectUrl}}/rest/v1/products?select=id,name,price&id=eq.{{productId}}",
+          "host": [
+            "{{projectUrl}}"
+          ],
+          "path": [
+            "rest",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "select",
+              "value": "id,name,price"
+            },
+            {
+              "key": "id",
+              "value": "eq.{{productId}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Successful read', () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test('Original price preserved', () => {",
+              "  pm.expect(rows).to.have.length(1);",
+              "  pm.expect(rows[0].price).to.equal(Number(pm.collectionVariables.get('originalPrice')));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
