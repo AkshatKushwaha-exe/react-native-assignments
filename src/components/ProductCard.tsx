@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ShelfImage } from './ShelfImage';
-import type { Product } from '@/data/products';
+import type { Product } from '@/types/product';
 import { color } from '@/theme';
 
 type Props = { product: Product; onAdd: (product: Product) => void };

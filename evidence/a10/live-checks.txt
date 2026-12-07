@@ -1,0 +1,5 @@
+Renamed a shelf in PostgreSQL and saw its new name after remounting Home.
+Controlled empty and denied category responses produced distinct Home states.
+All five populated shelves displayed their own three items. The three cards of the odd shelf had equal widths (169.0, 169.0, 169.0 px).
+Reopening Paper Goods showed a renamed product and a newly inserted fourth product. Restored the name and removed the test row.
+Verified product loading, request failure, valid empty shelf, and malformed route as distinct outcomes.
