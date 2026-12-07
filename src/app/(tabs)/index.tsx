@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { CategoryCard } from '@/components/CategoryCard';
-import { showNotice } from '@/components/notice';
+import { useRouter } from 'expo-router';
 import { categories, type Category } from '@/data/categories';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { color, gutters, serif } from '@/theme';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   function openCategory(category: Category) {
-    showNotice(category.name, 'You selected the ' + category.name + ' shelf.');
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   }
   return (
-    <SafeAreaView style={s.screen}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={s.screen}>
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={s.hero}>
           <View style={s.locationRow}>
