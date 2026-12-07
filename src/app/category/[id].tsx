@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { categories } from '@/data/categories';
 import { products, type Product } from '@/data/products';
@@ -15,17 +15,19 @@ export default function CategoryScreen() {
   function add(product: Product) { showNotice(product.name, 'Cart coming soon.'); }
   return <SafeAreaView edges={['left','right','bottom']} style={s.screen}>
     <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
-    <ScrollView contentContainerStyle={s.content}>
-      {category ? <>
-        <Text style={s.title}>{category.name}</Text><View style={s.items}>
-          {categoryProducts.map(product => <ProductCard key={product.id} product={product} onAdd={add} />)}
-        </View>
-      </> : <ShelfMessage title="Category not found" detail="Return to Home and choose another shelf." />}
-    </ScrollView>
+    {category ? <FlatList
+      data={categoryProducts} numColumns={2} keyExtractor={item => item.id}
+      style={s.list} contentContainerStyle={s.content} columnWrapperStyle={s.row}
+      renderItem={({item}) => <ProductCard product={item} onAdd={add} />}
+      ListHeaderComponent={<View style={s.header}><Text style={s.title}>{category.name}</Text>
+        <Text style={s.detail}>{categoryProducts.length} products</Text></View>}
+      ListEmptyComponent={<ShelfMessage title="This shelf is empty" detail="Check back after the next delivery." />}
+    /> : <View style={s.content}><ShelfMessage title="Category not found"
+      detail="Return to Home and choose another shelf." /></View>}
   </SafeAreaView>;
 }
 const s = StyleSheet.create({
-  items: { gap: 12, marginTop: 14 },
+  list: { ...gutters, flex: 1 }, row: { gap: 12, marginBottom: 12 }, header: { marginBottom: 18 },
   screen: { flex: 1 }, content: { ...gutters, padding: 20 },
   title: { fontFamily: serif, fontSize: 30, color: color.ink }, detail: { color: color.muted, marginTop: 7 },
 });

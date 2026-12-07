@@ -14,3 +14,23 @@ Use Node 24.3 or a newer 24.x release and npm. Run `npm ci`, then `npm start` an
 | [assignment-2](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-2) | Added a controlled search preview and six reusable illustrated category cards. Tap a card to see its name. |
 | [assignment-3](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-3) | Added Home and Explore tabs and a Stack route for each shelf, with a separate unknown-category view. |
 | [assignment-4](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-4) | Added fifteen products, category filtering and product-specific ADD alerts. |
+| [assignment-5](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-5) | Replaced the mapped product list with a two-column FlatList, a real count, and separate empty and unknown shelf screens. |
+
+## Browsing
+
+Home → category card → product shelf → ADD opens a product-specific “Cart coming soon” alert. Back returns to Home. Explore shows the shop location and hours. Typing in Home previews the trimmed search text and Clear resets it.
+
+| Folder | Responsibility |
+| --- | --- |
+| `src/app/(tabs)` | Home and Explore routes |
+| `src/app/category/[id].tsx` | Look up the selected shelf and render its product grid |
+| `src/components` | Reusable category and product cards, shelf artwork and status messages |
+| `src/data` | Typed local catalogue. Category has a string ID, name and image. Product links to a category by string ID and adds name, image, pack size and numeric price. |
+
+## Checks and screenshots
+
+The Expo web preview was exercised in Chromium at a 390 × 844 phone viewport. The foundation also ran at 320 × 568. Search previews and clears, the original category alert, Stack navigation and Back, the Explore tab, the selected product’s ADD alert and category isolation were exercised at their respective tags. In A5, Campus Pop-up is a valid empty shelf and `/category/999` is an unknown route. Run `npm run typecheck` at any tag.
+
+[Home and search](evidence/a5/search.png) · [Product shelf](evidence/a5/products.png) · [Screenshots by milestone](evidence)
+
+Catalogue illustrations are by [OpenMoji](https://openmoji.org/), used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Images load from the pinned OpenMoji 17 release on jsDelivr. An unavailable image shows the first letter of the item name.
