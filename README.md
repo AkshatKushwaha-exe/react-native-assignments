@@ -40,3 +40,4 @@ Catalogue illustrations are by [OpenMoji](https://openmoji.org/), used under [CC
 | Tag | Change and verification |
 | --- | --- |
 | [assignment-6](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-6) | Created the local Supabase project. Each category can contain many products. The foreign key blocks orphan products and deletion of a referenced shelf. RLS is enabled on both tables. [Constraint test](evidence/a6/constraints.txt) · [Table definitions](evidence/a6/schema.png) · [Test output](evidence/a6/constraints.png). |
+| [assignment-7](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-7) | Entered Paper Goods through Studio, then seeded five populated shelves with three products each and one empty pop-up shelf. Re-running the seed preserves existing rows. [Manual insertion](evidence/a7/manual-entry.png) · [Saved row](evidence/a7/saved-row.png) · [SQL results](evidence/a7/queries.txt). |

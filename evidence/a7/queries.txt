@@ -1,0 +1,107 @@
+ id |     name
+----+---------------
+  8 | Campus Pop-up
+  7 | Dorm Basics
+  6 | Hydration
+  5 | Lab & Studio
+  2 | Paper Goods
+  4 | Snack Break
+(6 rows)
+
+ id | category_id |         name         |      quantity      | price
+----+-------------+----------------------+--------------------+--------
+  2 |           2 | Campus Clip Pack     | Box of 25          |  30.00
+  6 |           4 | Cocoa Canteen Cookie | 1 large cookie     |  35.00
+  8 |           5 | Critique Pencil Set  | 6 graphite pencils | 120.00
+ 16 |           7 | Desk Reading Lamp    | 1 USB lamp         | 390.00
+  9 |           5 | Lab Safety Glasses   | 1 clear pair       | 190.00
+ 15 |           7 | Laundry Day Basket   | 12 litre basket    | 175.00
+ 13 |           6 | Lecture Flask        | 600 ml bottle      | 280.00
+ 12 |           6 | Library Tea Cup      | 350 ml cup         | 145.00
+  7 |           4 | Mango Study Bites    | 60 g pouch         |  55.00
+  3 |           2 | Margin Markers       | Set of 4           |  85.00
+  5 |           4 | Night Lab Trail Mix  | 100 g pouch        |  90.00
+ 11 |           6 | Practice Pitcher     | 1 litre jug        | 225.00
+  4 |           2 | Quad Field Notes     | A5 · 80 pages      |  65.00
+ 14 |           7 | Room Key Ring        | 1 brass ring       |  45.00
+ 10 |           5 | Studio Set Square    | 15 cm triangle     |  75.00
+(15 rows)
+
+       name
+------------------
+ Campus Clip Pack
+ Margin Markers
+ Quad Field Notes
+(3 rows)
+
+        name
+---------------------
+ Lab Safety Glasses
+ Night Lab Trail Mix
+(2 rows)
+
+         name         | price
+----------------------+-------
+ Campus Clip Pack     | 30.00
+ Cocoa Canteen Cookie | 35.00
+ Room Key Ring        | 45.00
+ Mango Study Bites    | 55.00
+ Quad Field Notes     | 65.00
+ Studio Set Square    | 75.00
+ Margin Markers       | 85.00
+ Night Lab Trail Mix  | 90.00
+(8 rows)
+
+         name         | price
+----------------------+--------
+ Campus Clip Pack     |  30.00
+ Cocoa Canteen Cookie |  35.00
+ Room Key Ring        |  45.00
+ Mango Study Bites    |  55.00
+ Quad Field Notes     |  65.00
+ Studio Set Square    |  75.00
+ Margin Markers       |  85.00
+ Night Lab Trail Mix  |  90.00
+ Critique Pencil Set  | 120.00
+ Library Tea Cup      | 145.00
+ Laundry Day Basket   | 175.00
+ Lab Safety Glasses   | 190.00
+ Practice Pitcher     | 225.00
+ Lecture Flask        | 280.00
+ Desk Reading Lamp    | 390.00
+(15 rows)
+
+    shelf     |       product
+--------------+----------------------
+ Dorm Basics  | Desk Reading Lamp
+ Dorm Basics  | Laundry Day Basket
+ Dorm Basics  | Room Key Ring
+ Hydration    | Lecture Flask
+ Hydration    | Library Tea Cup
+ Hydration    | Practice Pitcher
+ Lab & Studio | Critique Pencil Set
+ Lab & Studio | Lab Safety Glasses
+ Lab & Studio | Studio Set Square
+ Paper Goods  | Campus Clip Pack
+ Paper Goods  | Margin Markers
+ Paper Goods  | Quad Field Notes
+ Snack Break  | Cocoa Canteen Cookie
+ Snack Break  | Mango Study Bites
+ Snack Break  | Night Lab Trail Mix
+(15 rows)
+
+     name      | products
+---------------+----------
+ Campus Pop-up |        0
+ Dorm Basics   |        3
+ Hydration     |        3
+ Lab & Studio  |        3
+ Paper Goods   |        3
+ Snack Break   |        3
+(6 rows)
+
+UPDATE 1
+ id |       name       |                                    image
+----+------------------+------------------------------------------------------------------------------
+  4 | Quad Field Notes | https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F4D3.png
+(1 row)
