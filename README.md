@@ -13,3 +13,4 @@ Use Node 24.3 or a newer 24.x release and npm. Run `npm ci`, then `npm start` an
 | [assignment-1](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-1) | Built the safe-area Home screen with a campus location, search input and category introduction. |
 | [assignment-2](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-2) | Added a controlled search preview and six reusable illustrated category cards. Tap a card to see its name. |
 | [assignment-3](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-3) | Added Home and Explore tabs and a Stack route for each shelf, with a separate unknown-category view. |
+| [assignment-4](https://github.com/AkshatKushwaha-exe/react-native-assignments/tree/assignment-4) | Added fifteen products, category filtering and product-specific ADD alerts. |
