@@ -1,8 +1,16 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { CategoryCard } from '@/components/CategoryCard';
+import { showNotice } from '@/components/notice';
+import { categories, type Category } from '@/data/categories';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { color, gutters, serif } from '@/theme';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+  function openCategory(category: Category) {
+    showNotice(category.name, 'You selected the ' + category.name + ' shelf.');
+  }
   return (
     <SafeAreaView style={s.screen}>
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
@@ -15,17 +23,27 @@ export default function HomeScreen() {
           <Text style={s.tagline}>Essentials for the hours between lectures.</Text>
         </View>
         <View style={s.search}>
-          <TextInput accessibilityLabel="Search campus essentials" placeholder="Search campus essentials"
+          <TextInput value={searchQuery} onChangeText={setSearchQuery} accessibilityLabel="Search campus essentials" placeholder="Search campus essentials"
             placeholderTextColor={color.muted} style={s.input} />
+          {searchQuery.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel="Clear search"
+            onPress={() => setSearchQuery('')} style={s.clear}><Text style={s.action}>Clear</Text></Pressable>}
         </View>
+        {searchQuery.trim() !== '' && <Text style={s.preview}>Searching for: {searchQuery.trim()}</Text>}
         <Text accessibilityRole="header" style={s.heading}>Shop by Category</Text>
         <Text style={s.intro}>Browse the shelves at the North Quad store.</Text>
+        <View style={s.grid}>
+          {categories.map(category => <CategoryCard key={category.id} category={category} onPress={openCategory} />)}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
+  clear: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 4 },
+  action: { color: color.pine, fontWeight: '700' },
+  preview: { color: color.muted, marginTop: 7 },
   screen: { flex: 1, backgroundColor: color.paper },
   scroll: { ...gutters, padding: 20, paddingBottom: 40 },
   hero: { backgroundColor: color.pine, borderRadius: 18, paddingHorizontal: 22, paddingVertical: 26 },
